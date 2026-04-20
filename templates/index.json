@@ -1,19 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "17757605200e156539": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_6d10818_YNq7zn": {
+          "type": "ai_gen_block_6d10818",
+          "settings": {
+            "logo_text": "Ester Flonaze",
+            "logo_size": 32,
+            "nav_font_size": 13,
+            "nav_gap": 40,
+            "nav_link_spacing": 30,
+            "icon_size": 22,
+            "icon_spacing": 20,
+            "max_width": 1400,
+            "header_padding": 20,
+            "side_padding": 30,
+            "gold_line_height": 3,
+            "pulse_speed": 3
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_6d10818_YNq7zn"
+      ],
+      "settings": {}
+    },
     "image_banner": {
       "type": "image-banner",
       "blocks": {
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Image banner",
+            "heading": "Welcome, Darlings",
             "heading_size": "h0"
           }
         },
         "text": {
           "type": "text",
           "settings": {
-            "text": "Give customers details about the banner image(s) or content on the template.",
+            "text": "Take a piece of Ester home… if you can handle it.",
             "text_style": "body"
           }
         },
@@ -35,61 +71,125 @@
         "button"
       ],
       "settings": {
+        "image": "shopify://shop_images/Ester_Flonaze_s_glamorous_drag_moment_d0c219be-ecf6-453b-abf1-4157e9c6f925.png",
         "image_overlay_opacity": 40,
         "image_height": "large",
+        "image_behavior": "none",
         "desktop_content_position": "bottom-center",
-        "show_text_box": false,
         "desktop_content_alignment": "center",
+        "show_text_box": false,
         "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
         "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
         "show_text_below": false
       }
     },
-    "rich_text": {
-      "type": "rich-text",
+    "17757610839196273d": {
+      "type": "_blocks",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "ai_gen_block_982ddd3_BkUb79": {
+          "type": "ai_gen_block_982ddd3",
           "settings": {
-            "heading": "Talk about your brand",
-            "heading_size": "h1"
-          }
-        },
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.<\/p>"
-          }
+            "heading": "Meet Your Favorite Glamma",
+            "heading_size": 48,
+            "mobile_heading_size": 32,
+            "heading_color": "#1a1a1a",
+            "divider_width": 150,
+            "divider_height": 2,
+            "divider_color": "#d4af37",
+            "divider_glow": 8,
+            "image": "shopify://shop_images/Untitled_design_52.png",
+            "image_size": 250,
+            "mobile_image_size": 180,
+            "image_border_width": 3,
+            "image_border_color": "#d4af37",
+            "image_shadow_vertical": 8,
+            "image_shadow_blur": 16,
+            "image_shadow_opacity": 0.2,
+            "placeholder_color_1": "#f5e6d3",
+            "placeholder_color_2": "#d4c5b0",
+            "body_text": "<p>Meet Ester Flonaze, Milwaukee's fiercest grandmother, bringing sass and chaos to every stage. With a wig as tall as her personality and heels sharper than her wit, Ester serves glamour with a side of mischief. She's not your average granny.. she's a drag icon who turns heads and breaks hearts.</p><p>From bingo to the runway, Ester commands attention. Whether she's serving looks or serving tea, one thing's for sure: Ester Flonaze is unforgettable.</p>",
+            "body_size": 16,
+            "mobile_body_size": 14,
+            "body_color": "#333333",
+            "paragraph_spacing": 20,
+            "highlight_purple": "#c15ccf",
+            "highlight_gold": "#d4af37",
+            "signature_text": "Not for the faint of heart.",
+            "signature_size": 14,
+            "mobile_signature_size": 12,
+            "signature_color": "#d4af37",
+            "signature_alignment": "left",
+            "signature_spacing": 16,
+            "container_bg_color": "#fff8f0",
+            "border_radius": 20,
+            "shadow_vertical": 10,
+            "shadow_blur": 30,
+            "shadow_opacity": 0.1,
+            "padding_vertical": 60,
+            "padding_horizontal": 60,
+            "mobile_padding_vertical": 30,
+            "mobile_padding_horizontal": 25,
+            "content_gap": 50,
+            "mobile_content_gap": 30,
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
         }
       },
       "block_order": [
-        "heading",
-        "text"
+        "ai_gen_block_982ddd3_BkUb79"
       ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 0
-      }
+      "settings": {}
+    },
+    "17757665518fb66960": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_cc4aeee_GjHW3m": {
+          "type": "ai_gen_block_cc4aeee",
+          "settings": {
+            "logo_1": "shopify://shop_images/Yahoo_news_logo_svg.png",
+            "logo_2": "shopify://shop_images/WMSE_Logo_PNG.webp",
+            "logo_3": "shopify://shop_images/WDJT_CBS_58_flat_logo.svg",
+            "logo_4": "shopify://shop_images/travel-wisonsin-logo.png",
+            "logo_5": "shopify://shop_images/TMJ_4_2020_gradient_svg.png",
+            "logo_6": "shopify://shop_images/craft-brewing-business-logo-300x151_1.png",
+            "logo_7": "shopify://shop_images/Urban_Milwaukee_logo.png",
+            "logo_8": "shopify://shop_images/Untitled_design_55.png",
+            "logo_9": "shopify://shop_images/WISN-TV_logo_2022_svg.png"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_cc4aeee_GjHW3m"
+      ],
+      "settings": {}
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
         "collection": "all",
         "products_to_show": 8,
+        "title": "Featured products",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "enable_desktop_slider": false,
+        "full_width": false,
         "show_view_all": false,
-        "swipe_on_mobile": false,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
         "image_ratio": "adapt",
+        "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
+        "quick_add": "none",
         "columns_mobile": "2",
+        "swipe_on_mobile": false,
         "padding_top": 28,
         "padding_bottom": 36
       }
@@ -127,6 +227,7 @@
         "heading_size": "h2",
         "desktop_layout": "left",
         "mobile_layout": "collage",
+        "card_styles": "product-card-wrapper",
         "color_scheme": "scheme-1",
         "padding_top": 36,
         "padding_bottom": 36
@@ -136,8 +237,9 @@
       "type": "video",
       "settings": {
         "heading": "",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "heading_size": "h1",
+        "enable_video_looping": false,
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "description": "",
         "full_width": false,
         "color_scheme": "scheme-1",
@@ -152,7 +254,7 @@
           "type": "column",
           "settings": {
             "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
             "link_label": "",
             "link": ""
           }
@@ -161,7 +263,7 @@
           "type": "column",
           "settings": {
             "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
             "link_label": "",
             "link": ""
           }
@@ -170,7 +272,7 @@
           "type": "column",
           "settings": {
             "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
             "link_label": "",
             "link": ""
           }
@@ -186,25 +288,52 @@
         "heading_size": "h1",
         "image_width": "third",
         "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
         "columns_desktop": 3,
         "column_alignment": "center",
         "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "swipe_on_mobile": false,
         "color_scheme": "scheme-1",
         "columns_mobile": "1",
+        "swipe_on_mobile": false,
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "17757601391ab7aae1": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "1775765304bcd87362": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "17757653875bfc6b6a": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "177576629596932b57": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "1775767148b1832d33": {
+      "type": "_blocks",
+      "settings": {}
     }
   },
   "order": [
+    "17757605200e156539",
     "image_banner",
-    "rich_text",
+    "17757610839196273d",
+    "17757665518fb66960",
     "featured_collection",
     "collage",
     "video",
-    "multicolumn"
+    "multicolumn",
+    "17757601391ab7aae1",
+    "1775765304bcd87362",
+    "17757653875bfc6b6a",
+    "177576629596932b57",
+    "1775767148b1832d33"
   ]
 }
