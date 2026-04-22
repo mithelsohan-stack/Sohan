@@ -1,0 +1,364 @@
+{% comment %}
+  Trainers Travel — Homepage
+  File: sections/tt-home.liquid
+
+  Multi-event architecture. No hardcoded event names here — ever.
+  The events grid reads from a Shopify navigation menu whose handle is
+  configured in section settings (default: "event-collections"). To add a
+  new event to the homepage: create the collection in admin, then add a link
+  to that collection in the "Event Collections" navigation menu. Done.
+
+  Page structure:
+    1. Header   — minimal wordmark + contact link
+    2. Hero     — evergreen brand copy + CTA
+    3. Events   — dynamic grid from navigation menu
+    4. FAQ      — evergreen answers
+    5. Footer   — email + social
+{% endcomment %}
+
+{{ 'section-tt-home.css' | asset_url | stylesheet_tag }}
+
+<div class="tt-home">
+
+  {%- comment -%}═══════════════════════════════════════════════════════
+    1. HEADER
+  ═══════════════════════════════════════════════════════{%- endcomment -%}
+  <header class="tt-home__header">
+    <div class="tt-home__header-inner">
+      <span class="tt-home__wordmark">Trainers Travel</span>
+      {%- if section.settings.contact_email != blank -%}
+        <a href="mailto:{{ section.settings.contact_email }}" class="tt-home__header-email">
+          {{ section.settings.contact_email }}
+        </a>
+      {%- endif -%}
+    </div>
+  </header>
+
+  {%- comment -%}═══════════════════════════════════════════════════════
+    2. HERO
+  ═══════════════════════════════════════════════════════{%- endcomment -%}
+  <section class="tt-home__hero">
+    <div class="tt-home__container">
+      <h1 class="tt-home__hero-heading">Travel smarter.<br>Compete harder.</h1>
+      <p class="tt-home__hero-sub">
+        Group hotel blocks for the competitive Pok&eacute;mon TCG community.
+        We negotiate the rate and include every tax and fee upfront &mdash; the price you see is what you pay.
+      </p>
+      <div class="tt-home__hero-actions">
+        <a href="{{ section.settings.events_cta_link | default: '/collections/all' }}" class="tt-home__btn tt-home__btn--primary">
+          {{ section.settings.events_cta_text | default: 'View Events' }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}═══════════════════════════════════════════════════════
+    3. EVENTS GRID
+    Priority order:
+      1. Nav menu (handle: events_menu setting) — automatic, scales forever
+      2. Section blocks — manual collection pickers, use these right now
+      3. Empty state — only shows if neither is configured
+  ═══════════════════════════════════════════════════════{%- endcomment -%}
+  <section class="tt-home__events">
+    <div class="tt-home__container">
+      <h2 class="tt-home__section-title">Upcoming events</h2>
+
+      {%- assign events_menu = linklists[section.settings.events_menu] -%}
+      {%- assign use_menu = false -%}
+      {%- if events_menu != blank and events_menu.links.size > 0 -%}
+        {%- assign use_menu = true -%}
+      {%- endif -%}
+
+      {%- comment -%}Build the list of collections to render{%- endcomment -%}
+      {%- assign ec_cols = '' -%}
+
+      {%- if use_menu or section.blocks.size > 0 -%}
+        <div class="tt-home__events-grid">
+
+          {%- comment -%}——— Source: nav menu ———{%- endcomment -%}
+          {%- if use_menu -%}
+            {%- for link in events_menu.links -%}
+              {%- assign col = link.object -%}
+              {%- if col == blank -%}{%- continue -%}{%- endif -%}
+              {%- render 'tt-event-card', col: col -%}
+            {%- endfor -%}
+
+          {%- comment -%}——— Source: section blocks ———{%- endcomment -%}
+          {%- else -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'event' -%}
+                {%- assign col = collections[block.settings.collection] -%}
+                {%- if col == blank -%}{%- continue -%}{%- endif -%}
+                {%- render 'tt-event-card', col: col, block: block -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+
+        </div>
+
+      {%- else -%}
+        <div class="tt-home__events-empty">
+          <p>Events coming soon &mdash; check back shortly or follow us for updates.</p>
+          {%- if section.settings.contact_email != blank -%}
+            <p>
+              Want early access?
+              <a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email }}</a>
+            </p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </section>
+
+  {%- comment -%}═══════════════════════════════════════════════════════
+    4. FAQ
+  ═══════════════════════════════════════════════════════{%- endcomment -%}
+  <section class="tt-home__faq">
+    <div class="tt-home__container">
+      <h2 class="tt-home__section-title">Questions</h2>
+      <dl class="tt-home__faq-list">
+
+        <div class="tt-home__faq-item">
+          <dt class="tt-home__faq-q">
+            <button class="tt-home__faq-btn" aria-expanded="false" aria-controls="faq-1">
+              How does booking work?
+              <span class="tt-home__faq-icon" aria-hidden="true"></span>
+            </button>
+          </dt>
+          <dd class="tt-home__faq-a" id="faq-1" hidden>
+            Browse available hotel blocks for upcoming events, pick your room type, and check out directly on our site. We handle the group reservation with the hotel &mdash; you just show up with your confirmation. No phone calls, no loyalty accounts, no back-and-forth required.
+          </dd>
+        </div>
+
+        <div class="tt-home__faq-item">
+          <dt class="tt-home__faq-q">
+            <button class="tt-home__faq-btn" aria-expanded="false" aria-controls="faq-2">
+              What does all-in pricing mean?
+              <span class="tt-home__faq-icon" aria-hidden="true"></span>
+            </button>
+          </dt>
+          <dd class="tt-home__faq-a" id="faq-2" hidden>
+            The price you see is the price you pay. Hotel sites and Google show rates before taxes, which typically adds 15&ndash;20% at checkout. We build all taxes and fees into our listed price upfront so there are no surprises. What you see is what you pay.
+          </dd>
+        </div>
+
+        <div class="tt-home__faq-item">
+          <dt class="tt-home__faq-q">
+            <button class="tt-home__faq-btn" aria-expanded="false" aria-controls="faq-3">
+              Can I cancel?
+              <span class="tt-home__faq-icon" aria-hidden="true"></span>
+            </button>
+          </dt>
+          <dd class="tt-home__faq-a" id="faq-3" hidden>
+            Cancellation terms vary by event and are listed on each product page. We hold group room blocks with hotels, so last-minute cancellations can impact our ability to offer blocks at future events. We recommend reviewing the cancellation window before purchasing and only booking if you plan to attend.
+          </dd>
+        </div>
+
+        <div class="tt-home__faq-item">
+          <dt class="tt-home__faq-q">
+            <button class="tt-home__faq-btn" aria-expanded="false" aria-controls="faq-4">
+              How many people per room?
+              <span class="tt-home__faq-icon" aria-hidden="true"></span>
+            </button>
+          </dt>
+          <dd class="tt-home__faq-a" id="faq-4" hidden>
+            It depends on the room type. Double Queen rooms comfortably sleep 2&ndash;4 people. King rooms are best for 1&ndash;2. Each listing notes the bed configuration. You can split the cost with teammates however you like &mdash; we just need one person to place the order.
+          </dd>
+        </div>
+
+        <div class="tt-home__faq-item">
+          <dt class="tt-home__faq-q">
+            <button class="tt-home__faq-btn" aria-expanded="false" aria-controls="faq-5">
+              Where is the hotel?
+              <span class="tt-home__faq-icon" aria-hidden="true"></span>
+            </button>
+          </dt>
+          <dd class="tt-home__faq-a" id="faq-5" hidden>
+            Every hotel we select is chosen specifically for proximity to the tournament venue. We prioritize hotels with covered or direct walking access to the event hall whenever possible, so you can move between your room and the tournament floor without dealing with traffic or weather.
+          </dd>
+        </div>
+
+        <div class="tt-home__faq-item">
+          <dt class="tt-home__faq-q">
+            <button class="tt-home__faq-btn" aria-expanded="false" aria-controls="faq-6">
+              Do I need a hotel loyalty account?
+              <span class="tt-home__faq-icon" aria-hidden="true"></span>
+            </button>
+          </dt>
+          <dd class="tt-home__faq-a" id="faq-6" hidden>
+            No. Our rates are available to anyone. No IHG One, World of Hyatt, Marriott Bonvoy, or any other membership required. We negotiate group access so you don&rsquo;t have to jump through those hoops.
+          </dd>
+        </div>
+
+        <div class="tt-home__faq-item">
+          <dt class="tt-home__faq-q">
+            <button class="tt-home__faq-btn" aria-expanded="false" aria-controls="faq-7">
+              What if I want to arrive early or stay late?
+              <span class="tt-home__faq-icon" aria-hidden="true"></span>
+            </button>
+          </dt>
+          <dd class="tt-home__faq-a" id="faq-7" hidden>
+            We do our best to negotiate group rate extensions for the days surrounding the event. If extended stay options are available, they&rsquo;ll be listed on the product page. Reach out to us at <a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email }}</a> if you have specific needs.
+          </dd>
+        </div>
+
+        <div class="tt-home__faq-item">
+          <dt class="tt-home__faq-q">
+            <button class="tt-home__faq-btn" aria-expanded="false" aria-controls="faq-8">
+              Who is Trainers Travel?
+              <span class="tt-home__faq-icon" aria-hidden="true"></span>
+            </button>
+          </dt>
+          <dd class="tt-home__faq-a" id="faq-8" hidden>
+            Trainers Travel is a hotel coordination service built for the competitive Pok&eacute;mon TCG community. We negotiate group room blocks at major events, then offer rooms at all-in prices that are typically cheaper than booking direct &mdash; with better terms and no hidden fees. Booking hotels for tournaments has always been a frustrating experience. We&rsquo;re fixing that.
+          </dd>
+        </div>
+
+      </dl>
+    </div>
+  </section>
+
+  {%- comment -%}═══════════════════════════════════════════════════════
+    5. FOOTER
+  ═══════════════════════════════════════════════════════{%- endcomment -%}
+  <footer class="tt-home__footer">
+    <div class="tt-home__container">
+      <div class="tt-home__footer-inner">
+        <p class="tt-home__footer-tagline">Built by players, for players.</p>
+        <div class="tt-home__footer-links">
+          {%- if section.settings.contact_email != blank -%}
+            <a href="mailto:{{ section.settings.contact_email }}" class="tt-home__footer-link">
+              {{ section.settings.contact_email }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.social_x != blank -%}
+            <a href="{{ section.settings.social_x }}" class="tt-home__footer-link" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          {%- endif -%}
+          {%- if section.settings.social_instagram != blank -%}
+            <a href="{{ section.settings.social_instagram }}" class="tt-home__footer-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+          {%- endif -%}
+          {%- if section.settings.social_discord != blank -%}
+            <a href="{{ section.settings.social_discord }}" class="tt-home__footer-link" target="_blank" rel="noopener noreferrer">Discord</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.tt-home__faq-btn');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        var answer = document.getElementById(this.getAttribute('aria-controls'));
+        this.setAttribute('aria-expanded', String(!expanded));
+        answer.hidden = expanded;
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "TT Home",
+  "tag": "div",
+  "class": "section",
+  "limit": 1,
+  "disabled_on": {
+    "groups": ["header", "footer", "aside"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Events"
+    },
+    {
+      "type": "text",
+      "id": "events_menu",
+      "label": "Event collections menu handle",
+      "default": "event-collections",
+      "info": "Advanced: create a navigation menu in Online Store → Navigation with this handle, add each event collection as a link, and the grid populates automatically. While that menu doesn't exist, the 'Event' blocks below are used instead."
+    },
+    {
+      "type": "header",
+      "content": "Hero CTA"
+    },
+    {
+      "type": "text",
+      "id": "events_cta_text",
+      "label": "Button text",
+      "default": "View Events"
+    },
+    {
+      "type": "url",
+      "id": "events_cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Contact & Social"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact email",
+      "default": "contact@trainerstravel.com"
+    },
+    {
+      "type": "url",
+      "id": "social_x",
+      "label": "X / Twitter URL"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_discord",
+      "label": "Discord URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "event",
+      "name": "Event",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Event collection",
+          "info": "Pick an event collection. The card title, description, pricing, and status badge are all read from the collection automatically."
+        },
+        {
+          "type": "text",
+          "id": "event_date",
+          "label": "Date override",
+          "info": "Shown on the card. Use this when the collection has no products yet (e.g. coming soon events). Example: June 12–14, 2026"
+        },
+        {
+          "type": "text",
+          "id": "event_city",
+          "label": "City override",
+          "info": "Shown on the card alongside the date. Example: New Orleans, LA"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "TT Home",
+      "settings": {
+        "events_menu": "event-collections",
+        "events_cta_text": "View Events",
+        "contact_email": "contact@trainerstravel.com"
+      }
+    }
+  ]
+}
+{% endschema %}

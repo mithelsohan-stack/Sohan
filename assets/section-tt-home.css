@@ -1,0 +1,400 @@
+/*
+ * section-tt-home.css
+ * Trainers Travel — multi-event homepage
+ *
+ * The tt-home section renders its own header, so we hide the Dawn global
+ * header/announcement bar on the homepage (template-index body class).
+ */
+
+.template-index .shopify-section-group-header-group {
+  display: none !important;
+}
+
+/* ─── Tokens ──────────────────────────────────────────────── */
+.tt-home {
+  --tt-navy: #1A1A2E;
+  --tt-gold: #C8A96E;
+  --tt-off-white: #F2F0EB;
+  --tt-mid: #4a4a6a;
+  --tt-border: #d8d4cc;
+
+  --tt-max-w: 1080px;
+  --tt-pad-h: 32px;
+
+  font-family: inherit;
+  color: var(--tt-navy);
+  background: var(--tt-off-white);
+}
+
+.tt-home *,
+.tt-home *::before,
+.tt-home *::after {
+  box-sizing: border-box;
+}
+
+/* ─── Container ───────────────────────────────────────────── */
+.tt-home__container {
+  max-width: var(--tt-max-w);
+  margin: 0 auto;
+  padding: 0 var(--tt-pad-h);
+}
+
+/* ─── Shared ──────────────────────────────────────────────── */
+.tt-home__section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tt-gold);
+  margin: 0 0 1.25rem;
+}
+
+/* ─── 1. HEADER ───────────────────────────────────────────── */
+.tt-home__header {
+  background: var(--tt-navy);
+  padding: 14px var(--tt-pad-h);
+}
+
+.tt-home__header-inner {
+  max-width: var(--tt-max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tt-home__wordmark {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--tt-off-white);
+}
+
+.tt-home__header-email {
+  font-size: 0.8rem;
+  color: var(--tt-gold);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.15s;
+}
+.tt-home__header-email:hover { opacity: 1; }
+
+/* ─── 2. HERO ─────────────────────────────────────────────── */
+.tt-home__hero {
+  background: var(--tt-navy);
+  padding: 64px 0 60px;
+  border-bottom: 2px solid var(--tt-gold);
+}
+
+.tt-home__hero-heading {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  color: var(--tt-off-white);
+  margin: 0 0 1rem;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 680px;
+}
+
+.tt-home__hero-sub {
+  font-size: 1.05rem;
+  color: rgba(242, 240, 235, 0.6);
+  margin: 0 0 2rem;
+  max-width: 540px;
+  line-height: 1.6;
+}
+
+.tt-home__hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.tt-home__hero-proof {
+  font-size: 0.8rem;
+  color: rgba(242, 240, 235, 0.35);
+}
+
+/* ─── Buttons ─────────────────────────────────────────────── */
+.tt-home__btn {
+  display: inline-block;
+  padding: 11px 22px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  line-height: 1;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+
+.tt-home__btn--primary {
+  background: var(--tt-gold);
+  color: var(--tt-navy);
+}
+.tt-home__btn--primary:hover { background: #d4b87c; }
+
+/* ─── 3. EVENTS GRID ──────────────────────────────────────── */
+.tt-home__events {
+  background: var(--tt-off-white);
+  padding: 40px 0;
+  border-bottom: 1px solid var(--tt-border);
+}
+
+.tt-home__events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Event card */
+.tt-home__event-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--tt-border);
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.tt-home__event-card:hover {
+  border-color: var(--tt-gold);
+  box-shadow: 0 2px 12px rgba(26, 26, 46, 0.08);
+}
+
+.tt-home__event-card--sold-out {
+  opacity: 0.65;
+}
+
+.tt-home__event-card-top {
+  padding: 12px 14px 0;
+}
+
+/* Status badges */
+.tt-home__event-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.tt-home__event-badge--available {
+  background: rgba(39, 174, 96, 0.12);
+  color: #1e8449;
+}
+
+.tt-home__event-badge--selling-fast {
+  background: rgba(200, 169, 110, 0.18);
+  color: #8a6a2a;
+}
+
+.tt-home__event-badge--coming-soon {
+  background: rgba(74, 74, 106, 0.1);
+  color: var(--tt-mid);
+}
+
+.tt-home__event-badge--sold-out {
+  background: rgba(192, 57, 43, 0.1);
+  color: #922b21;
+}
+
+.tt-home__event-card-body {
+  padding: 12px 14px 10px;
+  flex: 1;
+}
+
+.tt-home__event-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tt-navy);
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+.tt-home__event-card-meta {
+  font-size: 0.78rem;
+  color: var(--tt-mid);
+  margin: 0 0 8px;
+}
+
+.tt-home__event-card-desc {
+  font-size: 0.82rem;
+  color: var(--tt-mid);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.tt-home__event-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 14px;
+  border-top: 1px solid #f0ede6;
+  margin-top: auto;
+}
+
+.tt-home__event-card-price {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--tt-navy);
+}
+
+.tt-home__event-card-price-note {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--tt-mid);
+}
+
+.tt-home__event-card-cta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tt-gold);
+  white-space: nowrap;
+}
+
+/* Empty state */
+.tt-home__events-empty {
+  padding: 40px 0;
+  font-size: 0.9rem;
+  color: var(--tt-mid);
+  line-height: 1.6;
+}
+
+.tt-home__events-empty a {
+  color: var(--tt-gold);
+  text-decoration: none;
+}
+.tt-home__events-empty a:hover { text-decoration: underline; }
+
+/* ─── 4. FAQ ──────────────────────────────────────────────── */
+.tt-home__faq {
+  background: var(--tt-off-white);
+  padding: 40px 0;
+  border-bottom: 1px solid var(--tt-border);
+}
+
+.tt-home__faq-list {
+  margin: 0;
+  padding: 0;
+}
+
+.tt-home__faq-item {
+  border-bottom: 1px solid var(--tt-border);
+}
+
+.tt-home__faq-item:first-child {
+  border-top: 1px solid var(--tt-border);
+}
+
+.tt-home__faq-q { margin: 0; }
+
+.tt-home__faq-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 15px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tt-navy);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  gap: 12px;
+}
+.tt-home__faq-btn:hover { color: var(--tt-gold); }
+
+.tt-home__faq-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+
+.tt-home__faq-icon::before,
+.tt-home__faq-icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.tt-home__faq-icon::before {
+  top: 50%; left: 0; right: 0;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.tt-home__faq-icon::after {
+  top: 0; bottom: 0; left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+}
+
+.tt-home__faq-btn[aria-expanded="true"] .tt-home__faq-icon::after {
+  opacity: 0;
+  transform: translateX(-50%) rotate(90deg);
+}
+
+.tt-home__faq-a {
+  padding: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--tt-mid);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.tt-home__faq-a a {
+  color: var(--tt-gold);
+  text-decoration: none;
+}
+.tt-home__faq-a a:hover { text-decoration: underline; }
+
+/* ─── 5. FOOTER ───────────────────────────────────────────── */
+.tt-home__footer {
+  background: var(--tt-navy);
+  padding: 28px 0;
+}
+
+.tt-home__footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tt-home__footer-tagline {
+  font-size: 0.82rem;
+  color: rgba(242, 240, 235, 0.45);
+  margin: 0;
+}
+
+.tt-home__footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tt-home__footer-link {
+  font-size: 0.82rem;
+  color: rgba(242, 240, 235, 0.6);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.tt-home__footer-link:hover { color: var(--tt-gold); }
